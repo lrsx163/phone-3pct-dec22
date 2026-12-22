@@ -1,0 +1,30 @@
+"""Tell My Charger I Loved Him.
+
+Entry for the make.fun contest "Your Phone at 3%: A One-Line Comedy
+Contest": one original funny sentence, at most 140 characters, spoken
+by a phone whose battery has just hit 3% and is about to die. The line
+is written to /output/entry.txt, where the sealed scorer checks that
+it is UTF-8 text of 1 to 140 characters.
+"""
+
+import os
+
+ENTRY = (
+    "At 3%, make it quick: tell my charger I loved him, and tell your "
+    "ex I did not send that 2 a.m. 'u up' - that was you."
+)
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
+    try:
+        os.chmod(path, 0o644)
+    except OSError:
+        pass
+
+
+if __name__ == "__main__":
+    main()
