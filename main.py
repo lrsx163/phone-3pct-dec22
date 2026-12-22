@@ -9,6 +9,8 @@ it is UTF-8 text of 1 to 140 characters.
 
 import os
 
+# Gate: /output/entry.txt must be UTF-8 text of 1 to 140 characters.
+# This line is 117 characters, with no trailing newline.
 ENTRY = (
     "At 3%, make it quick: tell my charger I loved him, and tell your "
     "ex I did not send that 2 a.m. 'u up' - that was you."
